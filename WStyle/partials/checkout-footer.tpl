@@ -13,7 +13,7 @@
             </div>
             <div class="checkout-shell-footer-mark ms-md-auto">
                 {if $setting.footer_payment_logos|default:''}
-                <span class="visually-hidden">{lang key='website/index/footer-payment-methods'}</span>
+                <span class="visually-hidden">{if $payment_methods_text|default:''}{lang key='website/index/footer-payment-methods-list' methods=$payment_methods_text}{else}{lang key='website/index/footer-payment-methods'}{/if}</span>
                 <span class="checkout-shell-pay flex-wrap" aria-hidden="true">
                     {foreach $setting.footer_payment_logos as $pay_logo}
                     <i class="fa-brands fa-{$pay_logo}"></i>

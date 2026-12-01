@@ -20,7 +20,7 @@
                 {assign var=plan_terms value=0}{assign var=plan_term value=''}{foreach $billing_cycles as $c}{if isset($plan.prices[$c.key])}{assign var=plan_terms value=$plan_terms+1}{assign var=plan_term value=$c.key}{/if}{/foreach}
                 {assign var=plan_compare value=false}{if $plan_terms > 1 || ($plan_terms == 1 && ($plan_term != 'monthly' || $plan.is_period|default:false))}{assign var=plan_compare value=true}{/if}
                 <div class="plan-row-actions d-flex align-items-center gap-2">
-                    {if $plan.in_stock}<a class="btn {if $plan.popular}btn-light{else}btn-soft{/if} btn-sm" href="{$plan.link}"{if $plan.external|default:false} rel="nofollow noopener"{/if}>{if $plan.cta_label|default:''}{$plan.cta_label}{else}{lang key='website/products/category-configure'}{/if}</a>
+                    {if $plan.in_stock}<a class="btn {if $plan.popular}btn-light{else}btn-soft{/if} btn-sm" href="{$plan.link}"{if $plan.external|default:false} rel="nofollow noopener"{else} data-cycle-link="{$plan.link}"{/if}>{if $plan.cta_label|default:''}{$plan.cta_label}{else}{lang key='website/products/category-configure'}{/if}</a>
                     {else}<button class="btn btn-soft btn-sm" type="button" disabled>{lang key='website/products/out-of-stock'}</button>{/if}
                     {if $plan_compare || $plan.chips}<button class="btn btn-soft btn-sm billing-compare collapsed" type="button" data-wui-toggle data-wui-target="#planRow{$plan.id}" aria-expanded="false" aria-label="{lang key='website/products/category-show-details'}"><i class="bi bi-chevron-down"></i></button>{/if}
                 </div>

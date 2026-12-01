@@ -67,7 +67,10 @@
     </section>
 
     {if $show_extras && $included}
-    <section class="band-dark chrome-dark py-5" data-reveal>
+    {assign var=included_spots value=0}{assign var=included_shown value=true}
+    {foreach $tabs as $tab}{if !$tab.content}{assign var=included_spots value=$included_spots+1}{elseif $tab.active}{assign var=included_shown value=false}{/if}{/foreach}
+    {if $included_spots}
+    <section class="band-dark chrome-dark py-5" data-reveal data-tab-included{if !$included_shown} hidden{/if}>
         <div class="container">
             <div class="section-head">
                 <span class="eyebrow">{$included.eyebrow}</span>
@@ -91,6 +94,7 @@
             </div>
         </div>
     </section>
+    {/if}
     {/if}
 
     {if $has_content}
@@ -294,6 +298,8 @@ function init() {
             var t = el.getAttribute('data-tab-content') || el.getAttribute('data-tab-faq');
             el.hidden = (t !== id);
         });
+        var band = document.querySelector('[data-tab-included]');
+        if (band) band.hidden = !!document.querySelector('[data-tab-content="' + id + '"]');
     }
     function syncCycles(id) {
         var pane = document.getElementById('pane-' + id), group = pane ? pane.closest('[data-billing]') : null,

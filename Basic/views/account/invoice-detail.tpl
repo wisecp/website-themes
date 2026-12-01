@@ -171,6 +171,7 @@
                         <button class="btn btn-soft" type="button" data-action="apply-coupon" data-busy-text="{lang key='website/invoices/pay/coupon-applying'}">{lang key='website/invoices/pay/coupon-apply'}</button>
                     </div>
                     <div class="form-text fs-8" data-role="coupon-feedback">{lang key='website/invoices/pay/coupon-hint'}</div>
+                    {captcha area='coupon' class='mt-2 mb-0'}
                 </div>
                 {/if}
                 <div class="invoice-totals">

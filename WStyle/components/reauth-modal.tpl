@@ -11,6 +11,7 @@
                         <label class="form-label" for="reauth-password">{lang key='website/account/reauth-password'}</label>
                         <input type="password" class="form-control" id="reauth-password" name="password" autocomplete="current-password">
                         <p class="fs-8 text-body-secondary mt-2 mb-0 d-none" data-role="reauth-switch-code"><button type="button" class="btn btn-link btn-sm p-0 fs-8 text-decoration-none" data-action="reauth-use-code">{lang key='website/account/2fa-use-code'}</button></p>
+                        <p class="fs-8 text-body-secondary mt-2 mb-0">{lang key='website/account/password-no-password-hint'} <button type="button" class="btn btn-link btn-sm p-0 fs-8 text-decoration-none align-baseline" data-action="reauth-password-link" data-busy-text="{lang key='website/account/sending'}">{lang key='website/account/password-link-send'}</button></p>
                     </div>
                     <div class="text-start d-none" data-role="reauth-step-code">
                         <p class="fs-7 text-body-secondary text-center mb-3" data-role="reauth-code-intro"></p>
@@ -28,7 +29,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-soft" data-bs-dismiss="modal">{lang key='website/account/cancel'}</button>
-                    <a class="btn btn-primary d-none" data-role="reauth-set-password" href="{link route='sign-forget'}"><i class="bi bi-key me-1"></i>{lang key='website/account/reauth-set-password'}</a>
+                    <button type="button" class="btn btn-primary d-none" data-role="reauth-set-password" data-action="reauth-password-link" data-busy-text="{lang key='website/account/sending'}"><i class="bi bi-key me-1"></i>{lang key='website/account/reauth-set-password'}</button>
                     <button type="button" class="btn btn-primary d-none" data-action="reauth-send-code" data-role="reauth-send" data-busy-text="{lang key='website/account/sending'}"><i class="bi bi-send me-1"></i>{lang key='website/account/2fa-send-code'}</button>
                     <button type="submit" class="btn btn-primary d-none" data-role="reauth-confirm" data-busy-text="{lang key='website/account/busy-generic'}"><i class="bi bi-shield-check me-1"></i>{lang key='website/account/reauth-confirm'}</button>
                 </div>

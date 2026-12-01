@@ -255,7 +255,7 @@
                                     <ul class="dd-toggle-list">
                                         {if $caps.transfer_lock}
                                         <li class="dd-toggle-row">
-                                            <span class="dd-toggle-text"><span class="dd-toggle-name">{lang key='website/domains/registrar-lock'}</span><span class="dd-toggle-sub fs-7">{lang key='website/domains/registrar-lock-sub'}</span></span>
+                                            <span class="dd-toggle-text"><span class="dd-toggle-name">{lang key='website/domains/registrar-lock'}<span class="badge bg-warning-subtle text-warning-emphasis ms-2 align-middle{if !$d.lock_request} d-none{/if}" data-role="lock-preview-pending"><i class="bi bi-hourglass-split me-1"></i>{lang key='website/domains/ns-preview-pending'}</span></span><span class="dd-toggle-sub fs-7">{lang key='website/domains/registrar-lock-sub'}</span></span>
                                             {if $canAct}
                                             <div class="form-check form-switch sd-switch-inline m-0">
                                                 <input class="form-check-input" type="checkbox" role="switch" id="dd-lock-ov" data-action="toggle-lock" data-id="{$d.id}" aria-label="{lang key='website/domains/registrar-lock'}"{if $d.locked} checked{/if}>
@@ -268,7 +268,7 @@
                                         {/if}
                                         {if $caps.whois_privacy}
                                         <li class="dd-toggle-row">
-                                            <span class="dd-toggle-text"><span class="dd-toggle-name">{lang key='website/domains/whois-privacy-name'}</span><span class="dd-toggle-sub fs-7">{lang key='website/domains/whois-privacy-sub'}</span></span>
+                                            <span class="dd-toggle-text"><span class="dd-toggle-name">{lang key='website/domains/whois-privacy-name'}<span class="badge bg-warning-subtle text-warning-emphasis ms-2 align-middle{if !$d.privacy_request} d-none{/if}" data-role="privacy-preview-pending"><i class="bi bi-hourglass-split me-1"></i>{lang key='website/domains/ns-preview-pending'}</span></span><span class="dd-toggle-sub fs-7">{lang key='website/domains/whois-privacy-sub'}</span></span>
                                             <span class="d-inline-flex align-items-center gap-2">
                                                 <span class="badge {if $d.whois_privacy}bg-success-subtle text-success-emphasis{else}bg-secondary-subtle text-secondary-emphasis{/if}" data-role="privacy-badge"><i class="bi {if $d.whois_privacy}bi-shield-check{else}bi-shield-slash{/if} me-1"></i>{if $d.whois_privacy}{lang key='website/domains/on'}{else}{lang key='website/domains/off'}{/if}</span>
                                                 {if $contactsTab}<button type="button" class="btn btn-ghost btn-sm" data-action="show-tab" data-tab="dd-contacts-tab" data-bs-toggle="tooltip" title="{lang key='website/domains/wp-ov-manage'}" aria-label="{lang key='website/domains/wp-ov-manage'}"><i class="bi bi-pencil"></i></button>{/if}
@@ -303,7 +303,7 @@
                             <div class="col-lg-6">
                                 <section class="sd-panel h-100">
                                     <div class="sd-panel-head">
-                                        <h2 class="sd-panel-title"><i class="bi bi-hdd-network me-1"></i>{lang key='website/domains/ns-title'}</h2>
+                                        <h2 class="sd-panel-title"><i class="bi bi-hdd-network me-1"></i>{lang key='website/domains/ns-title'}<span class="badge bg-warning-subtle text-warning-emphasis ms-2 align-middle{if !$d.ns_request} d-none{/if}" data-role="ns-preview-pending"><i class="bi bi-hourglass-split me-1"></i>{lang key='website/domains/ns-preview-pending'}</span></h2>
                                         {if $nsManage}<button type="button" class="btn btn-soft btn-sm" data-action="show-tab" data-tab="dd-nameservers-tab"><i class="bi bi-pencil me-1"></i>{lang key='website/domains/ns-manage'}</button>{/if}
                                     </div>
                                     <ul class="dd-ns-list mb-0" data-role="ns-preview">
@@ -345,6 +345,19 @@
                                 <section class="sd-panel h-100" data-ns-panel data-default-ns="{$d.default_ns_str}">
                                     <h2 class="sd-panel-title"><i class="bi bi-hdd-network me-1"></i>{lang key='website/domains/ns-title'}</h2>
                                     <p class="fs-7 text-body-secondary mb-3">{lang key='website/domains/ns-detail-intro'}</p>
+                                    <div class="wui-collapse{if $d.ns_request} wui-show{/if}" id="dd-ns-request" data-role="ns-request">
+                                        <div class="wui-collapse-inner">
+                                            <div class="pb-3">
+                                                <div class="alert alert-info d-flex align-items-start mb-0" role="alert">
+                                                    <i class="bi bi-hourglass-split me-2 flex-shrink-0" aria-hidden="true"></i>
+                                                    <div class="text-break">
+                                                        <div class="fw-semibold">{lang key='website/domains/ns-request-title'}</div>
+                                                        <div class="mt-1" data-role="ns-request-text">{if $d.ns_request}{$d.ns_request.text}{/if}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="row g-2" role="radiogroup" aria-label="{lang key='website/domains/ns-mode-aria'}">
                                         <div class="col-sm-6">
                                             <label class="option-card option-card-radio h-100">
@@ -399,6 +412,19 @@
                                 <section class="sd-panel h-100" data-cns-panel>
                                     <h2 class="sd-panel-title"><i class="bi bi-diagram-3 me-1"></i>{lang key='website/domains/cns-title'}</h2>
                                     <p class="fs-7 text-body-secondary mb-3">{lang key='website/domains/cns-intro'}</p>
+                                    <div class="wui-collapse{if $d.cns_request} wui-show{/if}" id="dd-cns-request" data-role="cns-request">
+                                        <div class="wui-collapse-inner">
+                                            <div class="pb-3">
+                                                <div class="alert alert-info d-flex align-items-start mb-0" role="alert">
+                                                    <i class="bi bi-hourglass-split me-2 flex-shrink-0" aria-hidden="true"></i>
+                                                    <div class="text-break">
+                                                        <div class="fw-semibold">{lang key='website/domains/cns-request-title'}</div>
+                                                        <div class="mt-1" data-role="cns-request-text">{if $d.cns_request}{$d.cns_request.text}{/if}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="text-center py-4" data-role="glue-loading">
                                         <span class="spinner-border spinner-border-sm text-secondary" role="status" aria-hidden="true"></span>
                                         <span class="visually-hidden">{lang key='website/domains/cns-loading'}</span>
@@ -640,6 +666,19 @@
                             <div class="{if $cwBoth}col-lg-7{else}col-12{/if}">
                                 <section class="sd-panel{if $wpVisible} h-100{/if}" data-whois-panel{if $caps.whois_save} data-whois-editable="1"{/if}>
                                     <h2 class="sd-panel-title"><i class="bi bi-person-vcard me-1"></i>{lang key='website/domains/whois-contacts-title'}</h2>
+                                    <div class="wui-collapse{if $d.whois_request} wui-show{/if}" id="dd-whois-request" data-role="whois-request">
+                                        <div class="wui-collapse-inner">
+                                            <div class="pb-3">
+                                                <div class="alert alert-info d-flex align-items-start mb-0" role="alert">
+                                                    <i class="bi bi-hourglass-split me-2 flex-shrink-0" aria-hidden="true"></i>
+                                                    <div class="text-break">
+                                                        <div class="fw-semibold">{lang key='website/domains/whois-request-title'}</div>
+                                                        <div class="mt-1" data-role="whois-request-text">{if $d.whois_request}{$d.whois_request.text}{/if}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div data-role="whois-loading">
                                         <div class="d-flex align-items-center gap-2 text-body-secondary py-3">
                                             <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>{lang key='website/domains/whois-loading'}
@@ -685,6 +724,19 @@
                                 <section class="sd-panel h-100">
                                     <h2 class="sd-panel-title"><i class="bi bi-incognito me-1"></i>{lang key='website/domains/wp-panel-title'}</h2>
                                     <p class="fs-7 text-body-secondary mb-3">{lang key='website/domains/wp-panel-intro'}</p>
+                                    <div class="wui-collapse{if $d.privacy_request} wui-show{/if}" id="dd-privacy-request" data-role="privacy-request">
+                                        <div class="wui-collapse-inner">
+                                            <div class="pb-3">
+                                                <div class="alert alert-info d-flex align-items-start mb-0" role="alert">
+                                                    <i class="bi bi-hourglass-split me-2 flex-shrink-0" aria-hidden="true"></i>
+                                                    <div class="text-break">
+                                                        <div class="fw-semibold">{lang key='website/domains/privacy-request-title'}</div>
+                                                        <div class="mt-1" data-role="privacy-request-text">{if $d.privacy_request}{$d.privacy_request.text}{/if}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {if $d.wp_manage}
                                     <div class="form-check form-switch sd-switch-inline m-0">
                                         <input class="form-check-input" type="checkbox" role="switch" id="dd-privacy" data-action="toggle-privacy" data-id="{$d.id}" aria-label="{lang key='website/domains/wp-panel-title'}"{if $d.whois_privacy} checked{/if}>
@@ -725,6 +777,19 @@
                                 <section class="sd-panel">
                                     <h2 class="sd-panel-title"><i class="bi bi-lock me-1"></i>{lang key='website/domains/registrar-lock'}</h2>
                                     <p class="fs-7 text-body-secondary mb-3">{lang key='website/domains/transfer-lock-intro'}</p>
+                                    <div class="wui-collapse{if $d.lock_request} wui-show{/if}" id="dd-lock-request" data-role="lock-request">
+                                        <div class="wui-collapse-inner">
+                                            <div class="pb-3">
+                                                <div class="alert alert-info d-flex align-items-start mb-0" role="alert">
+                                                    <i class="bi bi-hourglass-split me-2 flex-shrink-0" aria-hidden="true"></i>
+                                                    <div class="text-break">
+                                                        <div class="fw-semibold">{lang key='website/domains/lock-request-title'}</div>
+                                                        <div class="mt-1" data-role="lock-request-text">{if $d.lock_request}{$d.lock_request.text}{/if}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="form-check form-switch sd-switch-inline m-0">
                                         <input class="form-check-input" type="checkbox" role="switch" id="dd-lock-tab" data-action="toggle-lock" data-id="{$d.id}" aria-label="{lang key='website/domains/registrar-lock'}"{if $d.locked} checked{/if}>
                                         <span class="sd-switch-state" data-role="lock-state">{if $d.locked}{lang key='website/domains/on'}{else}{lang key='website/domains/off'}{/if}</span>
@@ -735,6 +800,19 @@
                                 <section class="sd-panel{if $caps.transfer_lock} mt-3{/if}">
                                     <h2 class="sd-panel-title"><i class="bi bi-key me-1"></i>{lang key='website/domains/transfer-epp-title'}</h2>
                                     <p class="fs-7 text-body-secondary mb-3">{lang key='website/domains/transfer-epp-intro'}</p>
+                                    <div class="wui-collapse{if $d.epp_request} wui-show{/if}" id="dd-epp-request" data-role="epp-request">
+                                        <div class="wui-collapse-inner">
+                                            <div class="pb-3">
+                                                <div class="alert alert-info d-flex align-items-start mb-0" role="alert">
+                                                    <i class="bi bi-hourglass-split me-2 flex-shrink-0" aria-hidden="true"></i>
+                                                    <div class="text-break">
+                                                        <div class="fw-semibold">{lang key='website/domains/epp-request-title'}</div>
+                                                        <div class="mt-1" data-role="epp-request-text">{if $d.epp_request}{$d.epp_request.text}{/if}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <button type="button" class="btn btn-soft" data-bs-toggle="modal" data-bs-target="#eppCodeModal"><i class="bi bi-envelope me-1"></i>{lang key='website/domains/epp-action'}</button>
                                 </section>
                                 {/if}

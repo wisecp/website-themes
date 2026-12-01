@@ -142,7 +142,7 @@
                 <dl class="sd-facts">
                     <div class="sd-fact">
                         <dt>{lang key='website/services/f-price'}</dt>
-                        <dd class="num-tabular">{if $s.renew_skipped}-{else}{$s.amount}{if $s.cycle_short}<span class="sd-fact-unit">/{$s.cycle_short}</span>{/if}{if $s.tax_inclusive}<span class="sd-fact-unit d-block" data-tax-incl>{lang key='website/services/updown/pc-tax-included'}</span>{/if}{/if}</dd>
+                        <dd class="num-tabular">{if $s.renew_none}-{else}{$s.amount}{if $s.cycle_short}<span class="sd-fact-unit">/{$s.cycle_short}</span>{/if}{if $s.tax_inclusive}<span class="sd-fact-unit d-block" data-tax-incl>{lang key='website/services/updown/pc-tax-included'}</span>{/if}{/if}</dd>
                     </div>
                     {if $s.cycle}
                     <div class="sd-fact">
@@ -1157,7 +1157,7 @@
                                     <h2 class="sd-panel-title"><i class="bi bi-arrow-repeat me-1"></i>{lang key='website/services/bill-renewal'}</h2>
                                     <dl class="sd-info mb-3">
                                         <div class="sd-info-row"><dt>{if $s.ends_early || $s.renew_skipped}{lang key='website/services/ends-on'}{else}{lang key='website/services/bill-next-due'}{/if}</dt><dd class="num-tabular">{if $s.ends_early}{$s.cancel_on}{elseif $s.expires}{$s.expires}{else}-{/if}</dd></div>
-                                        <div class="sd-info-row"><dt>{lang key='website/services/bill-amount'}</dt><dd class="num-tabular">{if $s.renew_skipped}-{else}{$s.amount}{if $s.cycle_short}<span class="sd-fact-unit">/{$s.cycle_short}</span>{/if}{if $s.tax_inclusive}<span class="sd-fact-unit d-block" data-tax-incl>{lang key='website/services/updown/pc-tax-included'}</span>{/if}{/if}</dd></div>
+                                        <div class="sd-info-row"><dt>{lang key='website/services/bill-amount'}</dt><dd class="num-tabular">{if $s.renew_none}-{else}{$s.amount}{if $s.cycle_short}<span class="sd-fact-unit">/{$s.cycle_short}</span>{/if}{if $s.tax_inclusive}<span class="sd-fact-unit d-block" data-tax-incl>{lang key='website/services/updown/pc-tax-included'}</span>{/if}{/if}</dd></div>
                                         {if $s.cycle}<div class="sd-info-row"><dt>{lang key='website/services/f-cycle'}</dt><dd>{$s.cycle}</dd></div>{/if}
                                         {if $s.pay_method}<div class="sd-info-row"><dt>{lang key='website/services/bill-payment-method'}</dt><dd><span class="sd-card-brand"><i class="bi bi-credit-card-2-front me-1"></i>{$s.pay_method}</span></dd></div>{/if}
                                     </dl>
@@ -1805,10 +1805,10 @@
                     <i class="bi bi-exclamation-triangle flex-shrink-0 mt-1"></i>
                     <div>
                         <span class="fw-semibold d-block">{lang key='website/services/updown/recreate-title'}</span>
-                        <p class="fs-7 mb-2">{lang key='website/services/updown/recreate-text'}</p>
+                        <p class="fs-7 mb-2">{lang key='website/services/updown/recreate-text' days=$updown.retention_days}</p>
                         <div class="form-check m-0">
                             <input class="form-check-input" type="checkbox" id="sd-pc-recreate-ok" data-role="pc-recreate-ok">
-                            <label class="form-check-label fs-7" for="sd-pc-recreate-ok">{lang key='website/services/updown/recreate-confirm'}</label>
+                            <label class="form-check-label fs-7" for="sd-pc-recreate-ok">{lang key='website/services/updown/recreate-confirm' days=$updown.retention_days}</label>
                         </div>
                     </div>
                 </div>

@@ -32,7 +32,7 @@
             </div>
         </div>
         <div class="order-summary-line order-summary-total mb-0">
-            <span class="summary-label">{lang key='website/invoices/detail/fact-amount-due'}</span>
+            <span class="summary-label">{lang key='website/invoices/complete/amount-due'}</span>
             <span class="summary-value num-tabular" data-role="grand-total" data-base-total="{$pay_base_raw|default:$pay_bare_raw}" data-base-total-fmt="{$pay_base_fmt|default:$pay_bare_fmt}">{$pay_due_fmt}</span>
         </div>
     </div>

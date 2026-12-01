@@ -27,6 +27,13 @@ Hook::add("filter:template.variables", 1, function ($template, $data) {
             ];
     }
 
+    $pay_theme  = Theme::active();
+    $pay_field  = $pay_theme->settings()["fields"]["footer_payment_logos"] ?? [];
+    $pay_labels = [];
+    foreach ((array) $pay_theme->setting("footer_payment_logos") as $pay_key)
+        if (is_string($pay_key) && $pay_key !== '') $pay_labels[] = (string) ($pay_field["options"][$pay_key] ?? $pay_key);
+    $data["payment_methods_text"] = implode((string) Language::gc("website/index/footer-payment-methods-separator") ?: ', ', $pay_labels);
+
     return $data;
 });
 

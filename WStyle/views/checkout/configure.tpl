@@ -30,7 +30,7 @@
           {if $prorate.enabled}data-prorate-days="{$prorate.days}"
           data-prorate-date="{$prorate.date_long}"
           data-prorate-ratios="{$prorate.ratios_json}"
-          data-prorate-note="{lang key='website/configure/prorate-note'}"
+          data-prorate-note="{lang key='website/configure/prorate-note' plural=$prorate.days attr=1}"
           {/if}
           {if $edit_item}data-adding-to-cart="{lang key='website/configure/edit-domain/updating'}"
           data-item-key="{$edit_item.key}"
@@ -41,6 +41,8 @@
           data-domain-years="{$edit_domain.years}"
           data-domain-renew="{$edit_domain.renew_raw}"
           data-domain-price="{$edit_domain.price_raw}"
+          data-domain-term="{$edit_domain.term}"
+          data-domain-renew-term="{$edit_domain.renew_term}"
           data-domain-addons="{$domain_addons_json}"
           data-domain-requirements="{$domain_requirements_json}"
           data-preset-addons="{$preset_addons_json}"
@@ -52,6 +54,8 @@
           data-txt-available-line="{lang key='website/configure/domain/available-line'}"
           data-txt-available-line-norenew="{lang key='website/configure/domain/available-line-norenew'}"
           data-txt-available-line-full="{lang key='website/configure/domain/available-line-full'}"
+          data-txt-available="{lang key='website/domain/result-available' attr=1}"
+          data-txt-renews-at="{lang key='website/domain/renews-at' attr=1}"
           data-txt-addon-included="{lang key='website/configure/domain/addon-included'}"
           data-txt-addon-per-year="{lang key='website/configure/domain/addon-per-year'}"
           data-txt-year-one="{lang key='website/configure/domain/year-one'}"
@@ -323,7 +327,7 @@
                                                 <button class="btn btn-soft btn-sm" type="button" data-transfer-change>{lang key='website/configure/domain/change-btn'}</button>
                                             </div>
                                         </div>
-                                        <p class="fs-8 text-body-secondary mt-2 mb-0"><i class="bi bi-info-circle me-1"></i>{lang key='website/configure/domain/transfer-note'}</p>
+                                        <p class="fs-8 text-body-secondary mt-2 mb-0" data-role="transfer-note"><i class="bi bi-info-circle me-1"></i>{lang key='website/configure/domain/transfer-note'}</p>
                                     </div>
                                     {/if}
 

@@ -32,7 +32,11 @@
             <div class="pay-detail">
                 <i class="bi bi-info-circle text-body-secondary" aria-hidden="true"></i>
                 {if $pay_note == 'member'}
+                {if $registration_enabled|default:false}
+                <span>{lang key='website/checkout/payment-member-only-register'} <button class="btn btn-link p-0 ms-1 align-baseline text-decoration-none fw-semibold" type="button" data-account-switch="login" data-pay-locked-cta>{lang key='website/checkout/locked-login'}</button> <span class="text-body-secondary" aria-hidden="true">&middot;</span> <a class="btn btn-link p-0 align-baseline text-decoration-none fw-semibold" href="{link route='sign-up'}" data-pay-register-link>{lang key='website/checkout/locked-register'}</a></span>
+                {else}
                 <span>{lang key='website/checkout/payment-member-only'} <button class="btn btn-link p-0 ms-1 align-baseline text-decoration-none fw-semibold" type="button" data-account-switch="login" data-pay-locked-cta>{lang key='website/checkout/locked-login'}</button></span>
+                {/if}
                 {elseif $pay_note == 'none'}
                 <span>{lang key='website/checkout/payment-unavailable'}</span>
                 {else}

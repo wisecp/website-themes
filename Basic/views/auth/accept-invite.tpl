@@ -10,6 +10,13 @@
         <div class="container">
             <div class="auth-card mx-auto" data-invite-page data-invite-url="{link route='accept-invite' p1=$invite_token}" data-home-url="{link route='home'}" data-dashboard-url="{link route='my-account'}" data-signin-url="{link route='sign-in'}">
 
+                {if $invite_retry && $invite_state != 'invalid'}
+                <div class="auth-alert auth-alert-warning mb-3" role="alert" data-role="invite-retry">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>{lang key='website/sign/invite-submit-not-ready'}</span>
+                </div>
+                {/if}
+
                 {if $invite_state == 'invalid'}
                 <div class="text-center mb-4">
                     <span class="auth-icon auth-icon-danger"><i class="bi bi-link-45deg"></i></span>
@@ -46,7 +53,7 @@
                 <div class="card">
                     <div class="card-body p-4">
                         {include file='components/invite-access.tpl'}
-                        <form data-invite-form="confirm" novalidate>
+                        <form method="post" data-invite-form="confirm" novalidate>
                             <input type="hidden" name="operation" value="accept_invite">
                             <input type="hidden" name="invite" value="{$invite_token}">
                             {csrf form='accept-invite'}
@@ -66,7 +73,7 @@
                 <div class="card">
                     <div class="card-body p-4">
                         {include file='components/invite-access.tpl'}
-                        <form data-invite-form="signin" novalidate>
+                        <form method="post" data-invite-form="signin" novalidate>
                             <div class="auth-alert auth-alert-danger d-none mb-3" role="alert" data-role="invite-error">
                                 <i class="bi bi-exclamation-triangle-fill"></i>
                                 <span data-role="invite-error-text">{lang key='website/sign/invite-signin-error'}</span>
@@ -100,7 +107,7 @@
                 <div class="card">
                     <div class="card-body p-4">
                         {include file='components/invite-access.tpl'}
-                        <form data-invite-form="register" novalidate data-txt-password-short="{lang key='website/sign/invite-password-short' min=$password_min_length}" data-txt-password-mismatch="{lang key='website/sign/invite-password-mismatch'}">
+                        <form method="post" data-invite-form="register" novalidate data-txt-password-short="{lang key='website/sign/invite-password-short' min=$password_min_length}" data-txt-password-mismatch="{lang key='website/sign/invite-password-mismatch'}">
                             <div class="auth-alert auth-alert-danger d-none mb-3" role="alert" data-role="invite-error">
                                 <i class="bi bi-exclamation-triangle-fill"></i>
                                 <span data-role="invite-error-text"></span>

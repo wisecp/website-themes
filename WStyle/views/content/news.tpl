@@ -4,7 +4,6 @@
 
 {block name=head}
 <link rel="stylesheet" href="{asset path='css/news.css'}">
-<script src="{asset path='js/news.js'}" defer></script>
 {/block}
 
 {block name=bands}{/block}

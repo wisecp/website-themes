@@ -101,8 +101,8 @@
                                                 </div>
                                             </div>
                                             <div class="text-end">
-                                                <div class="num-tabular fw-bold fs-5"><span data-role="result-price">$5.99</span><span class="fs-8 text-body-secondary fw-normal">{lang key='website/domain/per-year'}</span><s class="price-was d-none" data-role="result-was"><span class="visually-hidden">{lang key='website/domain/was'} </span><span data-role="result-was-amount">$9.99</span></s></div>
-                                                <div class="fs-8 text-body-secondary" data-role="result-renew-row">{lang key='website/domain/renews-at'} <span class="num-tabular" data-role="result-renew">$11.99</span>{lang key='website/domain/per-year'}</div>
+                                                <div class="num-tabular fw-bold fs-5"><span data-role="result-price">$5.99</span><span class="fs-8 text-body-secondary fw-normal" data-role="result-per">{lang key='website/domain/per-year'}</span><s class="price-was d-none" data-role="result-was"><span class="visually-hidden">{lang key='website/domain/was'} </span><span data-role="result-was-amount">$9.99</span></s></div>
+                                                <div class="fs-8 text-body-secondary" data-role="result-renew-row">{lang key='website/domain/renews-at'} <span class="num-tabular" data-role="result-renew">$11.99</span><span data-role="result-renew-per">{lang key='website/domain/per-year'}</span></div>
                                             </div>
                                             <button class="btn btn-primary" type="button" data-action="result-add" data-variant="btn-primary" data-label-added="{lang key='website/domain/in-cart'}"><i class="bi bi-cart-plus me-1"></i>{lang key='website/domain/add-to-cart'}</button>
                                         </div>
@@ -144,7 +144,7 @@
                                             <span class="badge bg-secondary-subtle text-secondary-emphasis d-none" data-role="sug-badge-taken"><i class="bi bi-x-circle me-1"></i>{lang key='website/domain/result-taken'}</span>
                                             <span class="badge bg-warning-subtle text-warning-emphasis d-none" data-role="sug-badge-unknown"><i class="bi bi-exclamation-triangle me-1"></i>{lang key='website/domain/result-unknown'}</span>
                                             <div class="ms-auto d-flex align-items-center gap-2">
-                                                <span class="num-tabular fw-semibold d-none" data-role="sug-price-wrap"><span data-role="sug-price"></span><span class="fs-8 text-body-secondary fw-normal">{lang key='website/domain/per-year'}</span></span>
+                                                <span class="num-tabular fw-semibold d-none" data-role="sug-price-wrap"><span data-role="sug-price"></span><span class="fs-8 text-body-secondary fw-normal" data-role="sug-per">{lang key='website/domain/per-year'}</span></span>
                                                 <button class="btn btn-soft btn-sm d-none" type="button" data-action="result-add" data-variant="btn-soft" data-label-added="{lang key='website/domain/in-cart'}" data-role="sug-add"><i class="bi bi-cart-plus me-1"></i>{lang key='website/domain/add-to-cart'}</button>
                                                 <button class="btn btn-soft btn-sm d-none" type="button" data-action="whois-lookup" data-role="sug-whois"><i class="bi bi-card-list me-1"></i>{lang key='website/domain/whois-lookup'}</button>
                                             </div>
@@ -154,7 +154,7 @@
                                         <div class="card-body d-flex flex-wrap align-items-center gap-2 p-3">
                                             <span class="fw-semibold" data-role="summary-text"><span class="num-tabular" data-role="summary-count">0</span> <span data-role="summary-label">{lang key='website/domain/summary-plural'}</span></span>
                                             <span class="fs-7 text-body-secondary" data-role="summary-domains"></span>
-                                            <span class="ms-auto fw-bold num-tabular"><span data-role="summary-total">$0.00</span><span class="fs-8 text-body-secondary fw-normal">{lang key='website/domain/per-year'}</span></span>
+                                            <span class="ms-auto fw-bold num-tabular"><span data-role="summary-total">$0.00</span><span class="fs-8 text-body-secondary fw-normal" data-role="summary-per">{lang key='website/domain/per-year'}</span></span>
                                             <a class="btn btn-primary btn-sm" href="{link route='cart'}" data-role="summary-action"><i class="bi bi-cart3 me-1"></i>{lang key='website/domain/view-cart'}</a>
                                         </div>
                                     </div>
@@ -211,12 +211,12 @@
                                                 <div class="result-domain fw-bold num-tabular fs-4 mb-1"><span data-role="result-sld">example</span><span data-role="result-tld">.com</span></div>
                                                 <div class="d-flex flex-wrap align-items-center gap-2">
                                                     <span class="badge bg-info-subtle text-info-emphasis"><i class="bi bi-arrow-down-circle me-1"></i>{lang key='website/domain/result-transfer-in'}</span>
-                                                    <span class="fs-8 text-body-secondary"><i class="bi bi-calendar-plus me-1"></i>{lang key='website/domain/transfer-extension'}</span>
+                                                    <span class="fs-8 text-body-secondary" data-role="result-transfer-extension"><i class="bi bi-calendar-plus me-1"></i>{lang key='website/domain/transfer-extension'}</span>
                                                 </div>
                                             </div>
                                             <div class="text-end">
                                                 <div class="num-tabular fw-bold fs-5"><span data-role="result-price">$9.59</span><span class="fs-8 text-body-secondary fw-normal"> {lang key='website/domain/one-time'}</span></div>
-                                                <div class="fs-8 text-body-secondary" data-role="result-renew-row">{lang key='website/domain/renews-at'} <span class="num-tabular" data-role="result-renew">$11.99</span>{lang key='website/domain/per-year'}</div>
+                                                <div class="fs-8 text-body-secondary" data-role="result-renew-row">{lang key='website/domain/renews-at'} <span class="num-tabular" data-role="result-renew">$11.99</span><span data-role="result-renew-per">{lang key='website/domain/per-year'}</span></div>
                                             </div>
                                             <button class="btn btn-primary" type="button" data-action="result-add" data-variant="btn-primary" data-label-added="{lang key='website/domain/in-cart'}"><i class="bi bi-cart-plus me-1"></i>{lang key='website/domain/add-to-cart'}</button>
                                         </div>
@@ -256,7 +256,7 @@
                                 </div>
                             </div>
                         </div></div>
-                        <p class="fs-8 text-body-secondary mt-2 mb-0">{lang key='website/domain/transfer-note'}</p>
+                        <p class="fs-8 text-body-secondary mt-2 mb-0" data-role="transfer-note">{lang key='website/domain/transfer-note'}</p>
                     </div>
                 </div>
             </div>
@@ -305,9 +305,9 @@
                                 {foreach $tlds as $t}
                                 <tr{if $t.register.was} class="sale-row"{/if} data-tld=".{$t.name}" data-filter-category="{$t.categories}">
                                     <th scope="row" class="tld-name num-tabular" data-value="{$t.name}"><bdi>.{$t.name}</bdi>{if $t.register.was}<span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="bi bi-tag me-1"></i>{lang key='website/domain/badge-sale'}</span>{/if}</th>
-                                    <td class="text-end num-tabular" data-value="{$t.register.amount}">{$t.register.display}{if $t.register.was}<s class="price-was"><span class="visually-hidden">{lang key='website/domain/was'} </span>{$t.register.was_display}</s>{/if}</td>
-                                    <td class="text-end num-tabular" data-value="{if $t.transfer}{$t.transfer.amount}{else}0{/if}">{if $t.transfer}{$t.transfer.display}{else}<span class="text-body-secondary">-</span>{/if}</td>
-                                    <td class="text-end num-tabular" data-value="{if $t.renewal}{$t.renewal.amount}{else}0{/if}">{if $t.renewal}{$t.renewal.display}{else}<span class="text-body-secondary">-</span>{/if}</td>
+                                    <td class="text-end num-tabular" data-value="{$t.register.amount}">{$t.register.display}{if $t.register.per}<span class="fs-8 text-body-secondary fw-normal">{$t.register.per}</span>{/if}{if $t.register.was}<s class="price-was"><span class="visually-hidden">{lang key='website/domain/was'} </span>{$t.register.was_display}</s>{/if}</td>
+                                    <td class="text-end num-tabular" data-value="{if $t.transfer}{$t.transfer.amount}{else}0{/if}">{if $t.transfer}{$t.transfer.display}{if $t.transfer.per}<span class="fs-8 text-body-secondary fw-normal">{$t.transfer.per}</span>{/if}{else}<span class="text-body-secondary">-</span>{/if}</td>
+                                    <td class="text-end num-tabular" data-value="{if $t.renewal}{$t.renewal.amount}{else}0{/if}">{if $t.renewal}{$t.renewal.display}{if $t.renewal.per}<span class="fs-8 text-body-secondary fw-normal">{$t.renewal.per}</span>{/if}{else}<span class="text-body-secondary">-</span>{/if}</td>
                                     <td class="text-end"><button class="btn btn-soft btn-sm" type="button" data-action="tld-register">{lang key='website/domain/btn-register'}</button></td>
                                 </tr>
                                 {/foreach}

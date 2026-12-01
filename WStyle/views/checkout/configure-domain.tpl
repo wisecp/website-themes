@@ -25,6 +25,8 @@
           data-domain-years="{$edit_item.years}"
           data-domain-renew="{$edit_item.renew_raw}"
           data-domain-price="{$edit_item.price_raw}"
+          data-domain-term="{$edit_item.term}"
+          data-domain-renew-term="{$edit_item.renew_term}"
           data-domain-addons="{$domain_addons_json}"
           data-domain-requirements="{$domain_requirements_json}"
           data-preset-addons="{$preset_addons_json}"

@@ -53,7 +53,7 @@
             <div class="footer-base-end">
                 <a class="footer-status fs-8" href="{if $setting.status_url}{$setting.status_url}{else}{link route='news'}{/if}"><span class="status-dot"></span>{lang key='footer_status'}</a>
                 {if $setting.footer_payment_logos|default:''}
-                <span class="visually-hidden">{lang key='website/index/footer-payment-methods'}</span>
+                <span class="visually-hidden">{if $payment_methods_text|default:''}{lang key='website/index/footer-payment-methods-list' methods=$payment_methods_text}{else}{lang key='website/index/footer-payment-methods'}{/if}</span>
                 <div class="d-flex flex-wrap align-items-center gap-2 fs-4" aria-hidden="true">
                     {foreach $setting.footer_payment_logos as $pay_logo}
                     <i class="fa-brands fa-{$pay_logo}"></i>

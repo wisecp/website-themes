@@ -397,26 +397,26 @@
                                             {/if}
                                         </div>
                                     </section>
-                                    {if $bal_cards}
-                                    <section class="as-section">
-                                        <div class="as-section-aside">
-                                            <h3 class="as-section-title">{lang key='website/balance/autopay-card-title'}</h3>
-                                            <p class="as-section-note">{lang key='website/balance/autopay-card-note'}</p>
-                                        </div>
-                                        <div class="as-section-body">
-                                            <label class="form-label" for="ap-card">{lang key='website/balance/autopay-card-label'}</label>
-                                            <select class="form-select" id="ap-card" name="autopay_card">
-                                                <option value="0"{if !$bal_card_has_autopay} selected{/if}>{lang key='website/balance/autopay-card-none'}</option>
-                                                {foreach $bal_cards as $c}
-                                                <option value="{$c.id}"{if $c.auto_pay} selected{/if}{if $c.expired} disabled{/if}>{$c.label}{if $c.expired} · {lang key='website/balance/autopay-card-expired'}{/if}</option>
-                                                {/foreach}
-                                            </select>
-                                            <div class="form-text"><a href="{link route='info'}#cards">{lang key='website/balance/autopay-card-manage'}</a></div>
-                                        </div>
-                                    </section>
-                                    {/if}
                                 </div>
                             </div>
+                            {if $bal_cards}
+                            <section class="as-section">
+                                <div class="as-section-aside">
+                                    <h3 class="as-section-title">{lang key='website/balance/autopay-card-title'}</h3>
+                                    <p class="as-section-note">{lang key='website/balance/autopay-card-note'}</p>
+                                </div>
+                                <div class="as-section-body">
+                                    <label class="form-label" for="ap-card">{lang key='website/balance/autopay-card-label'}</label>
+                                    <select class="form-select" id="ap-card" name="autopay_card">
+                                        <option value="0"{if !$bal_autopay_card_id} selected{/if}>{lang key='website/balance/autopay-card-none'}</option>
+                                        {foreach $bal_cards as $c}
+                                        <option value="{$c.id}"{if $c.id == $bal_autopay_card_id} selected{/if}{if $c.expired} disabled{/if}>{$c.label}{if $c.expired} · {lang key='website/balance/autopay-card-expired'}{/if}</option>
+                                        {/foreach}
+                                    </select>
+                                    <div class="form-text"><a href="{link route='info'}#cards">{lang key='website/balance/autopay-card-manage'}</a></div>
+                                </div>
+                            </section>
+                            {/if}
                             <div class="as-panel-foot">
                                 <button type="button" class="btn btn-primary" data-action="save-autopay" data-busy-text="{lang key='website/account/busy-generic'}"><i class="bi bi-check2 me-1"></i>{lang key='website/balance/save'}</button>
                             </div>

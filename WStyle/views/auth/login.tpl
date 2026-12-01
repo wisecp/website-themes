@@ -8,6 +8,7 @@
 {block name=content}
 {if $login_enabled}
 
+    {if !empty($two_factor_challenge)}<span class="d-none" data-auth-challenge="{$two_factor_challenge.method}" data-auth-destination="{$two_factor_challenge.destination}" data-auth-email="{$two_factor_challenge.email}"></span>{/if}
     <div data-auth-step="login">
         <div class="text-center mb-4">
             <h1 class="h3 tracking-tight mb-2">{lang key='website/sign/login-heading'}</h1>

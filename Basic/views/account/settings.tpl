@@ -505,6 +505,7 @@
                                         </div>
                                         <div class="form-text"><i class="bi bi-shield-check me-1"></i>{lang key='website/account/current-password-note'}</div>
                                         <div class="invalid-feedback">{lang key='website/account/err-current-password'}</div>
+                                        <p class="fs-8 text-body-secondary mt-2 mb-0">{lang key='website/account/password-no-password-hint'} <button type="button" class="btn btn-link btn-sm p-0 fs-8 text-decoration-none align-baseline" data-action="as-password-reset-send" data-busy-text="{lang key='website/account/sending'}">{lang key='website/account/password-link-send'}</button></p>
                                     </div>
                                 </div>
                                 <div class="as-save-bar">

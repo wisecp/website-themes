@@ -44,7 +44,7 @@
             {if $cookie_notice}<a class="footer-link d-inline fs-8" href="#" data-cookie-open>{lang key='website/index/cookie-settings'}</a>{/if}
             {hook name='ui:client.footer.bottom'}
             {if $setting.footer_payment_logos|default:''}
-            <span class="visually-hidden">{lang key='website/index/footer-payment-methods'}</span>
+            <span class="visually-hidden">{if $payment_methods_text|default:''}{lang key='website/index/footer-payment-methods-list' methods=$payment_methods_text}{else}{lang key='website/index/footer-payment-methods'}{/if}</span>
             <div class="d-flex flex-wrap align-items-center gap-2 ms-auto fs-4 text-body-secondary" aria-hidden="true">
                 {foreach $setting.footer_payment_logos as $pay_logo}
                 <i class="fa-brands fa-{$pay_logo}"></i>

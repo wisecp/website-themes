@@ -231,6 +231,7 @@
                                                             <button class="btn btn-primary" type="button" data-cart-promo-apply>{lang key='website/cart/promo-apply'}</button>
                                                         </div>
                                                         <div class="invalid-feedback" data-role="promo-feedback"></div>
+                                                        {captcha area='coupon' class='mt-2 mb-0'}
                                                     </div>
                                                 </div>
                                             </div>

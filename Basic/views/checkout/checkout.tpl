@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="{asset path='js/libs/intl-tel-input/css/intlTelInput.min.css'}">
     <link rel="stylesheet" href="{asset path='css/checkout.css'}">
 <script src="{asset path='js/libs/tom-select/tom-select.complete.min.js'}" defer></script>
+<script src="{asset path='js/libs/intl-tel-input/js/intlTelInput.min.js'}" defer></script>
+{if ($ui_lang|default:'en') != 'en'}<script type="module" nonce="{$csp_nonce}">import i18n from "{$sadress}assets/plugins/intlTelInput/js/i18n/{$ui_lang}/index.js"; window.wcpItiI18n = i18n;</script>{/if}
 <script src="{asset path='js/geo-country.js'}" defer></script>
 {/block}
 
@@ -122,6 +124,14 @@
                                                     <input type="email" class="form-control" id="co-email" name="email" placeholder="you@example.com" autocomplete="email" required>
                                                     <div class="invalid-feedback">{lang key='website/checkout/error-create-email'}</div>
                                                 </div>
+                                                {if $reg_phone_visible}
+                                                <div class="col-12">
+                                                    <label for="co-phone" class="form-label">{lang key='website/sign/register-phone'} {if $reg_phone_required}<span class="text-danger" aria-hidden="true">*</span>{else}<span class="text-body-secondary fw-normal">{lang key='website/sign/register-optional'}</span>{/if}</label>
+                                                    <input type="tel" class="form-control" id="co-phone" autocomplete="tel"{if $reg_phone_required} required{/if}>
+                                                    <div class="invalid-feedback">{lang key='website/sign/register-phone-invalid'}</div>
+                                                    <input type="hidden" name="phone" id="co-phone-full">
+                                                </div>
+                                                {/if}
                                                 <div class="col-12" data-password-field>
                                                     <label for="co-password" class="form-label">{lang key='website/sign/password-label'} <span class="text-danger" aria-hidden="true">*</span></label>
                                                     <div class="input-group">
@@ -305,32 +315,9 @@
                                     <span class="summary-value num-tabular" data-role="subtotal">{$checkout_summary.subtotal_fmt}</span>
                                 </div>
 
-                                {if $checkout_summary.discounts.any}
-                                {if $checkout_summary.discounts.promotions.rows}
-                                <div class="order-summary-line">
-                                    <span class="summary-label text-success-emphasis"><i class="bi bi-tags me-1"></i>{lang key='website/cart/summary-promotions'}</span>
-                                    <span class="summary-value num-tabular text-success-emphasis">-{$checkout_summary.discounts.promotions.total_fmt}</span>
+                                <div data-role="discount-lines">
+                                    {include file='views/checkout/section-rail-discounts.tpl'}
                                 </div>
-                                {/if}
-                                {if $checkout_summary.discounts.reseller.rows}
-                                <div class="order-summary-line">
-                                    <span class="summary-label text-success-emphasis"><i class="bi bi-shop-window me-1"></i>{lang key='website/cart/summary-reseller'}</span>
-                                    <span class="summary-value num-tabular text-success-emphasis">-{$checkout_summary.discounts.reseller.total_fmt}</span>
-                                </div>
-                                {/if}
-                                {if $checkout_summary.discounts.group.rows}
-                                <div class="order-summary-line">
-                                    <span class="summary-label text-success-emphasis"><i class="bi bi-people me-1"></i>{lang key='website/cart/summary-group'}</span>
-                                    <span class="summary-value num-tabular text-success-emphasis">-{$checkout_summary.discounts.group.total_fmt}</span>
-                                </div>
-                                {/if}
-                                {foreach $checkout_summary.discounts.coupons as $c}
-                                <div class="order-summary-line">
-                                    <span class="summary-label text-success-emphasis"><i class="bi bi-tag me-1"></i>{$c.code}{if $c.rate_fmt} <span class="opacity-75">{$c.rate_fmt}</span>{/if}</span>
-                                    <span class="summary-value num-tabular text-success-emphasis">-{$c.amount_fmt}</span>
-                                </div>
-                                {/foreach}
-                                {/if}
 
                                 <div class="wui-collapse{if $checkout_summary.tax_lines} wui-show{/if}" data-tax-group>
                                     <div class="wui-collapse-inner">
@@ -390,7 +377,7 @@
     </div>
 </template>
 
-<div class="checkout-actionbar{if !$is_member && $login_enabled} d-none{/if}" data-checkout-actionbar>
+<div class="checkout-actionbar{if (!$is_member && $login_enabled) || (!$payment_methods && ($payment_country_pending|default:false || ($payment_state|default:'') == 'member' || ($payment_state|default:'') == 'none'))} d-none{/if}" data-checkout-actionbar>
     <div class="checkout-actionbar-inner">
         <span class="checkout-actionbar-total">
             <span class="checkout-actionbar-label">{lang key='website/configure/total-due'}</span>

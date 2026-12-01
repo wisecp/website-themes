@@ -11,7 +11,7 @@
             <div class="rack-bar">
                 <ul class="nav nav-pills gap-1 mb-0" role="tablist">
                     {foreach $plan_rack.tabs as $tab}
-                    <li class="nav-item" role="presentation"><button class="nav-link{if $tab@first} active{/if}" id="home-tab-{$tab.id}" data-bs-toggle="tab" data-bs-target="#home-pane-{$tab.id}" type="button" role="tab" aria-controls="home-pane-{$tab.id}" aria-selected="{if $tab@first}true{else}false{/if}" data-cat-link="{$tab.link}"><i class="{$tab.icon} me-1"></i>{$tab.title}</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link{if $tab@first} active{/if}" id="home-tab-{$tab.id}" data-bs-toggle="tab" data-bs-target="#home-pane-{$tab.id}" type="button" role="tab" aria-controls="home-pane-{$tab.id}" aria-selected="{if $tab@first}true{else}false{/if}" data-cat-link="{$tab.link}">{if $tab.icon_image|default:''}<img src="{$tab.icon_image}" alt="" class="me-1" style="height:1em;vertical-align:-0.125em">{else}<i class="{$tab.icon} me-1"></i>{/if}{$tab.title}</button></li>
                     {/foreach}
                 </ul>
                 {if count($plan_rack.cycles) > 1}

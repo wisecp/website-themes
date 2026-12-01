@@ -5,7 +5,6 @@
 {block name=head}
 <link rel="stylesheet" href="{asset path='css/news.css'}">
 <link rel="stylesheet" href="{asset path='css/blog.css'}">
-<script src="{asset path='js/news.js'}" defer></script>
 <script src="{asset path='js/blog.js'}" defer></script>
 {/block}
 
