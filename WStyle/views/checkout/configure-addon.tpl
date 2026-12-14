@@ -81,7 +81,7 @@
                             <div class="d-grid gap-2">
                                 {foreach $addon_services as $service}
                                 <label class="option-card option-card-radio">
-                                    <input class="form-check-input" type="radio" name="service_id" value="{$service.id}" data-cycle="{$service.cycle}" data-label="{$service.name}" required{if $service@first} checked{/if}>
+                                    <input class="form-check-input" type="radio" name="service_id" value="{$service.id}" data-cycle="{$service.cycle}" data-label="{$service.name}" data-qty-min="{$service.qty_min|default:$addon.min}" data-first-units="{$service.first_units|default:''}" data-upgrade-credit="{$service.upgrade_credit|default:'0.00'}" required{if $service@first} checked{/if}>
                                     <span class="d-flex align-items-center gap-3">
                                         <span class="me-auto">
                                             <span class="fw-semibold d-block">{$service.name}</span>
@@ -235,9 +235,9 @@
                                 {/if}{/foreach}
 
                                 {elseif $req.type == 'checkbox'}
-                                <span class="fw-semibold d-flex align-items-center gap-2">{if $req.icon}<span class="label-media">{if $req.icon.type == 'image'}<img src="{$req.icon.value}" alt="">{else}<i class="{$req.icon.value}"></i>{/if}</span>{/if}{$req.name}</span>
+                                <span class="fw-semibold d-flex align-items-center gap-2">{if $req.icon}<span class="label-media">{if $req.icon.type == 'image'}<img src="{$req.icon.value}" alt="">{else}<i class="{$req.icon.value}"></i>{/if}</span>{/if}{$req.name}{if $req.required} <span class="text-danger" aria-hidden="true">*</span>{/if}</span>
                                 {if $req.description}<span class="fs-8 text-body-secondary d-block mb-2">{$req.description nofilter}</span>{/if}
-                                <div class="{if $req.list_template == 1}option-grid{else}d-grid gap-2{/if}">
+                                <div class="{if $req.list_template == 1}option-grid{else}d-grid gap-2{/if}"{if $req.required} data-req-check="{$req.id}"{/if}>
                                     {foreach $req.options as $opt}
                                     {if $req.list_template == 1}
                                     <label class="option-card option-card-toggle option-card-sm">
@@ -253,6 +253,7 @@
                                     {/if}
                                     {/foreach}
                                 </div>
+                                {if $req.required}<div class="invalid-feedback">{lang key='website/configure/configuration/required-select'}</div>{/if}
                                 {/if}
                             </div>
                             {/foreach}

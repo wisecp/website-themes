@@ -104,7 +104,11 @@
         $lifetime = $isLifetime($r);
 
         $jopts = \Utility::jdecode($r["options"] ?? '', true) ?: [];
-        $ident = trim((string) ($jopts["domain"] ?? ($jopts["hostname"] ?? '')));
+        $text  = fn ($v): string => is_scalar($v) ? trim((string) $v) : '';
+        $ips   = array_values(array_unique(array_filter(array_merge([$text($jopts["ip"] ?? '')], \Services::assigned_ips(['options' => $jopts])))));
+        $ident = $text($jopts["domain"] ?? '');
+        if ($ident === '') $ident = $text($jopts["hostname"] ?? '');
+        if ($ident === '' && $rType === 'server') $ident = $ips[0] ?? '';
         $blocked = !empty($jopts["block_access"]);
 
         $cid    = (int) $r["amount_cid"];
@@ -130,7 +134,7 @@
         $autorenew = (int) ($r["auto_pay"] ?? 0) === 1;
 
         $dName   = htmlspecialchars(\Utility::strtolower($name));
-        $dSearch = htmlspecialchars(\Utility::strtolower(trim($ident . ' ' . $label . ' #' . $id)));
+        $dSearch = htmlspecialchars(\Utility::strtolower(trim($ident . ' ' . implode(' ', $ips) . ' ' . $label . ' #' . $id)));
         $dPrice  = sprintf('%.2f', $inUcid);
         $dDue    = $dueTs ? (string) $dueTs : '0';
         $dOverdue = !empty($due["overdue"]) ? '1' : '0';

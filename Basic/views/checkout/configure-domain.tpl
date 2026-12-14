@@ -44,6 +44,7 @@
           data-txt-addon-per-year="{lang key='website/configure/domain/addon-per-year'}"
           data-txt-year-one="{lang key='website/configure/domain/year-one'}"
           data-txt-year-many="{lang key='website/configure/domain/year-many'}"
+          data-txt-year-two="{lang key='website/configure/domain/year-many' plural=2 attr=1}"
           data-txt-free="{lang key='website/configure/domain/free-label'}"
           data-txt-domain-registration="{lang key='website/configure/domain/summary-registration'}"
           data-txt-domain-transfer="{lang key='website/configure/domain/summary-transfer'}"

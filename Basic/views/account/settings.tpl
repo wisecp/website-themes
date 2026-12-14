@@ -1224,7 +1224,7 @@
                                         <input class="form-check-input" type="checkbox" role="switch" id="as-gdpr-consent"{if $gdpr_consent} checked{/if}>
                                         <label class="form-check-label" for="as-gdpr-consent">{lang key='website/account/pd-consent-label-pre'} {if $gdpr_contract_link}<a href="{$gdpr_contract_link}" target="_blank" rel="noopener">{lang key='website/account/pd-privacy-policy'}</a>{else}{lang key='website/account/pd-privacy-policy'}{/if} {lang key='website/account/pd-consent-label-post'}</label>
                                     </div>
-                                    <p class="fs-8 text-body-secondary mt-3 mb-0{if !$gdpr_consent} d-none{/if}" data-role="as-consent-given"><i class="bi bi-check-circle-fill text-success me-1"></i>{lang key='website/account/pd-consent-given'} <strong class="num-tabular" data-role="as-consent-date">{$gdpr_consent_at}</strong>.</p>
+                                    <p class="fs-8 text-body-secondary mt-3 mb-0{if !$gdpr_consent || !$gdpr_consent_at} d-none{/if}" data-role="as-consent-given"><i class="bi bi-check-circle-fill text-success me-1"></i>{lang key='website/account/pd-consent-given'} <strong class="num-tabular" data-role="as-consent-date">{$gdpr_consent_at}</strong>.</p>
                                     <p class="fs-8 text-warning-emphasis mt-3 mb-0{if $gdpr_consent} d-none{/if}" data-role="as-consent-withdrawn"><i class="bi bi-exclamation-circle me-1"></i>{lang key='website/account/pd-consent-withdrawn'}</p>
                                 </div>
                             </section>
@@ -1298,7 +1298,7 @@
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{lang key='website/account/cancel'}"></button>
                 </div>
-                <form id="as-profile-modal-form" novalidate data-country-map="{$contact_country_map}">
+                <form id="as-profile-modal-form" novalidate data-country-map="{$contact_country_map}" data-owner-email="{$contact_owner_email}" data-owner-gsm="{$contact_owner_gsm}">
                     <input type="hidden" name="id" id="as-prof-id" value="0">
                     <div class="modal-body">
                         <div class="mb-3">
@@ -1367,8 +1367,9 @@
                                 <input type="hidden" name="contact_phone" id="as-prof-phone-full">
                             </div>
                             <div class="col-sm-6">
-                                <label for="as-prof-national-id" class="form-label">{lang key='website/account/contacts-national'} <span class="text-body-secondary fw-normal">{lang key='website/account/optional'}</span> <i class="bi bi-question-circle text-body-secondary" data-bs-toggle="tooltip" title="{lang key='website/account/contacts-national-tip'}"></i></label>
-                                <input type="text" class="form-control" id="as-prof-national-id" name="identity" autocomplete="off">
+                                <label for="as-prof-national-id" class="form-label">{lang key='website/account/contacts-national'} {if $show_identity && $identity_required}<span class="text-danger" aria-hidden="true" data-prof-identity="required">*</span><span class="text-body-secondary fw-normal d-none" data-prof-identity="optional">{lang key='website/account/optional'}</span>{else}<span class="text-body-secondary fw-normal">{lang key='website/account/optional'}</span>{/if} <i class="bi bi-question-circle text-body-secondary" data-bs-toggle="tooltip" title="{lang key='website/account/contacts-national-tip'}"></i></label>
+                                <input type="text" class="form-control" id="as-prof-national-id" name="identity" autocomplete="off"{if $show_identity && $identity_required} required data-prof-identity-input{/if}>
+                                {if $show_identity && $identity_required}<div class="invalid-feedback">{lang key='website/account/err-identity'}</div>{/if}
                             </div>
 
                             <div class="col-12">
@@ -1428,31 +1429,53 @@
                                 <p class="form-text">{lang key='website/account/contacts-notif-sub'}</p>
                                 <div class="row g-2">
                                     <div class="col-md-6">
-                                        <div class="as-notif-card">
+                                        <div class="as-notif-card" data-notif-card="email">
                                             <div class="as-notif-head">
                                                 <span class="fw-semibold fs-7"><i class="bi bi-envelope me-2"></i>{lang key='website/account/contacts-notif-email'}</span>
                                                 <button type="button" class="btn btn-soft btn-sm fs-8" data-action="as-notif-toggle" data-target="#as-notif-email">{lang key='website/account/contacts-uncheck-all'}</button>
                                             </div>
-                                            <div class="as-notif-body" id="as-notif-email">
-                                                <div class="row g-1">
-                                                    {foreach $notif_categories as $cat}
-                                                    <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="as-notif-email-{$cat.suffix}" data-notif-email value="{$cat.bit}" checked><label class="form-check-label fs-7" for="as-notif-email-{$cat.suffix}">{$cat.label}</label></div></div>
-                                                    {/foreach}
+                                            <div class="wui-collapse wui-show wui-shown" data-role="as-notif-body">
+                                                <div class="wui-collapse-inner">
+                                                    <div class="as-notif-body" id="as-notif-email">
+                                                        <div class="row g-1">
+                                                            {foreach $notif_categories as $cat}
+                                                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="as-notif-email-{$cat.suffix}" data-notif-email value="{$cat.bit}" checked><label class="form-check-label fs-7" for="as-notif-email-{$cat.suffix}">{$cat.label}</label></div></div>
+                                                            {/foreach}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="wui-collapse" data-role="as-notif-owner">
+                                                <div class="wui-collapse-inner">
+                                                    <div class="p-2">
+                                                        <div class="alert alert-info fs-8 py-2 mb-0 d-flex align-items-start gap-2" role="note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><span>{lang key='website/account/contacts-notif-owner-email'}{if $show_notifications} <a href="#" class="alert-link" data-action="as-goto-notif-prefs">{lang key='website/account/tab-notifications'}</a>{/if}</span></div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="as-notif-card">
+                                        <div class="as-notif-card" data-notif-card="sms">
                                             <div class="as-notif-head">
                                                 <span class="fw-semibold fs-7"><i class="bi bi-chat-dots me-2"></i>{lang key='website/account/contacts-notif-sms'}</span>
                                                 <button type="button" class="btn btn-soft btn-sm fs-8" data-action="as-notif-toggle" data-target="#as-notif-sms">{lang key='website/account/contacts-uncheck-all'}</button>
                                             </div>
-                                            <div class="as-notif-body" id="as-notif-sms">
-                                                <div class="row g-1">
-                                                    {foreach $notif_categories as $cat}
-                                                    <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="as-notif-sms-{$cat.suffix}" data-notif-sms value="{$cat.bit}" checked><label class="form-check-label fs-7" for="as-notif-sms-{$cat.suffix}">{$cat.label}</label></div></div>
-                                                    {/foreach}
+                                            <div class="wui-collapse wui-show wui-shown" data-role="as-notif-body">
+                                                <div class="wui-collapse-inner">
+                                                    <div class="as-notif-body" id="as-notif-sms">
+                                                        <div class="row g-1">
+                                                            {foreach $notif_categories as $cat}
+                                                            <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="as-notif-sms-{$cat.suffix}" data-notif-sms value="{$cat.bit}" checked><label class="form-check-label fs-7" for="as-notif-sms-{$cat.suffix}">{$cat.label}</label></div></div>
+                                                            {/foreach}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="wui-collapse" data-role="as-notif-owner">
+                                                <div class="wui-collapse-inner">
+                                                    <div class="p-2">
+                                                        <div class="alert alert-info fs-8 py-2 mb-0 d-flex align-items-start gap-2" role="note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><span>{lang key='website/account/contacts-notif-owner-sms'}{if $show_notifications} <a href="#" class="alert-link" data-action="as-goto-notif-prefs">{lang key='website/account/tab-notifications'}</a>{/if}</span></div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

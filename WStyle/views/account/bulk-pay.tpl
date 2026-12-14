@@ -21,9 +21,22 @@
     </div>
 
     {if $pay_result == 'success'}
-    <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
-        <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
-        <div>{lang key='website/invoices/pay/result-success'}</div>
+    <div class="alert alert-success text-start mb-4" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-check-circle me-2 flex-shrink-0" aria-hidden="true"></i>
+            <span>{lang key='website/invoices/pay/result-success'}</span>
+        </div>
+        {if $paid_invoices}
+        <div class="mt-2 pt-2 border-top border-success-subtle fs-8">
+            <span class="fw-semibold">{lang key='website/invoices/complete/invoice-number'}:</span>
+            {foreach $paid_invoices as $paid}<a class="alert-link num-tabular" href="{$paid.link}">{$paid.number}</a>{if !$paid@last}, {/if}{/foreach}
+        </div>
+        {/if}
+    </div>
+    {elseif $pay_result == 'pending'}
+    <div class="alert alert-info d-flex align-items-center mb-4" role="alert">
+        <i class="bi bi-hourglass-split me-2" aria-hidden="true"></i>
+        <div>{lang key='website/invoices/complete/pending-body' number=$pending_invoices}</div>
     </div>
     {elseif $pay_result == 'bank'}
     <div class="alert alert-info d-flex align-items-center mb-4" role="alert">
@@ -31,9 +44,16 @@
         <div>{lang key='website/invoices/bulk/result-bank'}</div>
     </div>
     {elseif $pay_result == 'failed'}
-    <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
-        <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>
-        <div>{lang key='website/invoices/pay/result-failed'}</div>
+    <div class="alert alert-danger text-start mb-4" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-exclamation-circle me-2 flex-shrink-0" aria-hidden="true"></i>
+            <span>{lang key='website/invoices/pay/result-failed'}</span>
+        </div>
+        {if $pay_error}
+        <div class="mt-2 pt-2 border-top border-danger-subtle fs-8">
+            <span class="fw-semibold">{lang key='website/invoices/pay/result-failed-reason'}</span> {$pay_error}
+        </div>
+        {/if}
     </div>
     {/if}
 

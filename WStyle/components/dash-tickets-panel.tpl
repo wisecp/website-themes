@@ -13,10 +13,11 @@
             <a class="dash-row-title" href="{$t.link}">{$t.subject}</a>
             <span class="dash-row-sub">{$t.time_ago}</span>
         </div>
-        {if $t.badge == 'answered'}<span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-chat-left-text me-1"></i>{lang key='website/dashboard/tk-answered'}</span>
-        {elseif $t.badge == 'awaiting'}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-hourglass-split me-1"></i>{lang key='website/dashboard/tk-awaiting'}</span>
-        {elseif $t.badge == 'closed'}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-lock me-1"></i>{lang key='website/dashboard/tk-closed'}</span>
-        {else}<span class="badge bg-primary-subtle text-primary-emphasis"><i class="bi bi-envelope-open me-1"></i>{lang key='website/dashboard/tk-open'}</span>{/if}
+        {if $t.badge == 'answered'}<span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-chat-left-text me-1"></i>{lang key='website/tickets/st-answered'}</span>
+        {elseif $t.badge == 'awaiting'}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-hourglass-split me-1"></i>{lang key='website/tickets/st-awaiting'}</span>
+        {elseif $t.badge == 'inprogress'}<span class="badge bg-info-subtle text-info-emphasis"><i class="bi bi-gear-fill wcp-status-spin me-1"></i>{lang key='website/tickets/st-inprogress'}</span>
+        {elseif $t.badge == 'closed'}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-lock me-1"></i>{lang key='website/tickets/st-closed'}</span>
+        {else}<span class="badge bg-primary-subtle text-primary-emphasis"><i class="bi bi-envelope-open me-1"></i>{lang key='website/tickets/st-open'}</span>{/if}
     </div>
     {/foreach}
 </div>

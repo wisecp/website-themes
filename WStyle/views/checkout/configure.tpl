@@ -43,6 +43,7 @@
           data-domain-price="{$edit_domain.price_raw}"
           data-domain-term="{$edit_domain.term}"
           data-domain-renew-term="{$edit_domain.renew_term}"
+          data-domain-premium="{if $edit_domain.premium|default:false}1{else}0{/if}"
           data-domain-addons="{$domain_addons_json}"
           data-domain-requirements="{$domain_requirements_json}"
           data-preset-addons="{$preset_addons_json}"
@@ -60,6 +61,7 @@
           data-txt-addon-per-year="{lang key='website/configure/domain/addon-per-year'}"
           data-txt-year-one="{lang key='website/configure/domain/year-one'}"
           data-txt-year-many="{lang key='website/configure/domain/year-many'}"
+          data-txt-year-two="{lang key='website/configure/domain/year-many' plural=2 attr=1}"
           data-txt-per-year="{lang key='website/configure/domain/per-year'}"
           data-txt-free="{lang key='website/configure/domain/free-label'}"
           data-txt-was="{lang key='website/configure/domain/was'}"
@@ -656,9 +658,9 @@
                                             {/if}{/foreach}
 
                                             {elseif $req.type == 'checkbox'}
-                                            <span class="fw-semibold d-flex align-items-center gap-2">{if $req.icon}<span class="label-media">{if $req.icon.type == 'image'}<img src="{$req.icon.value}" alt="">{else}<i class="{$req.icon.value}"></i>{/if}</span>{/if}{$req.name}</span>
+                                            <span class="fw-semibold d-flex align-items-center gap-2">{if $req.icon}<span class="label-media">{if $req.icon.type == 'image'}<img src="{$req.icon.value}" alt="">{else}<i class="{$req.icon.value}"></i>{/if}</span>{/if}{$req.name}{if $req.required} <span class="text-danger" aria-hidden="true">*</span>{/if}</span>
                                             {if $req.description}<span class="fs-8 text-body-secondary d-block mb-2">{$req.description nofilter}</span>{/if}
-                                            <div class="{if $req.list_template == 1}option-grid{else}d-grid gap-2{/if}">
+                                            <div class="{if $req.list_template == 1}option-grid{else}d-grid gap-2{/if}"{if $req.required} data-req-check="{$req.id}"{/if}>
                                                 {foreach $req.options as $opt}
                                                 {if $req.list_template == 1}
                                                 <label class="option-card option-card-radio option-card-sm">
@@ -678,6 +680,7 @@
                                                 {/if}
                                                 {/foreach}
                                             </div>
+                                            {if $req.required}<div class="invalid-feedback">{lang key='website/configure/configuration/required-select'}</div>{/if}
                                             {/if}
                                         </div>
                                         {/foreach}

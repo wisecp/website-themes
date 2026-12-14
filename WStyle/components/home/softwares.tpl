@@ -21,7 +21,7 @@
                         {if $sw.tags}<span class="fs-8 text-body-secondary"><i class="bi bi-code-slash me-1"></i>{$sw.tags}</span>{/if}
                         <div class="mt-auto pt-2 d-flex align-items-center justify-content-between border-top">
                             {if $sw.category}<span class="fs-8 text-body-secondary"><i class="bi bi-tag me-1"></i>{$sw.category}</span>{/if}
-                            {if $sw.price}<span class="fw-bold num-tabular">{$sw.price}<span class="fs-8 text-body-secondary fw-normal">/{lang key='date/cycles-short/monthly'}</span></span>{/if}
+                            {if $sw.price}<span class="fw-bold num-tabular">{$sw.price}{if $sw.per_month|default:false}<span class="fs-8 text-body-secondary fw-normal">/{lang key='date/cycles-short/monthly'}</span>{elseif $sw.cycle|default:''}<span class="fs-8 text-body-secondary fw-normal"> {$sw.cycle}</span>{/if}</span>{/if}
                         </div>
                     </div>
                 </div>

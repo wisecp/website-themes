@@ -901,7 +901,7 @@
                                                 {else}
                                                 <div class="dropdown sd-addon-buy{if $of.in_cart_key} d-none{/if}" data-role="addon-open">
                                                     <button type="button" class="btn btn-soft btn-sm" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">{if $of.is_upgrade}<i class="bi bi-arrow-up-circle me-1"></i>{lang key='website/services/addon-upgrade'}{else}<i class="bi bi-plus-lg me-1"></i>{lang key='website/services/addon-add'}{/if}</button>
-                                                    <div class="dropdown-menu dropdown-menu-end sd-addon-pop" data-addon-panel data-addon-id="{$of.id}" data-addon-type="{$of.type}" data-min="{$of.min}" data-max="{$of.max}" data-step="{$of.step}">
+                                                    <div class="dropdown-menu dropdown-menu-end sd-addon-pop" data-addon-panel data-addon-id="{$of.id}" data-addon-type="{$of.type}" data-min="{$of.min}" data-max="{$of.max}" data-step="{$of.step}" data-upgrade-credit="{$of.upgrade_credit}">
                                                         {assign var=opt value=$of.options[0]}
                                                         <label class="option-card option-card-radio">
                                                             <input class="form-check-input" type="radio" name="sdao-{$of.id}" value="{$opt.id}" data-first="{$opt.first_unit}" data-renew="{$opt.renew_unit}" data-aligned="{if $opt.aligned}1{else}0{/if}" data-cycle-word="{$opt.cycle_word}" checked>
@@ -1671,7 +1671,7 @@
                 <h5 class="modal-title d-flex align-items-center gap-2" id="sdAddonModal{$of.id}Label">{if $of.icon}<span class="label-media">{if $of.icon.type == 'image'}<img src="{$of.icon.value}" alt="">{else}<i class="{$of.icon.value}"></i>{/if}</span>{else}<i class="bi bi-puzzle"></i>{/if}{$of.name}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{lang key='website/services/btn-cancel'}"></button>
             </div>
-            <div class="modal-body" data-addon-panel data-addon-id="{$of.id}" data-addon-type="{$of.type}" data-min="{$of.min}" data-max="{$of.max}" data-step="{$of.step}">
+            <div class="modal-body" data-addon-panel data-addon-id="{$of.id}" data-addon-type="{$of.type}" data-min="{$of.min}" data-max="{$of.max}" data-step="{$of.step}" data-upgrade-credit="{$of.upgrade_credit}">
                 {if $of.description}<p class="fs-7 text-body-secondary mb-3">{$of.description nofilter}</p>{/if}
                 <div class="{if $of.list_template == 1}row g-2{else}d-grid gap-2{/if}">
                     {foreach $of.options as $opt}

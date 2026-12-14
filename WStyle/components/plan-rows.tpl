@@ -22,12 +22,12 @@
                 <div class="plan-row-actions d-flex align-items-center gap-2">
                     {if $plan.in_stock}<a class="btn {if $plan.popular}btn-light{else}btn-soft{/if} btn-sm" href="{$plan.link}"{if $plan.external|default:false} rel="nofollow noopener"{else} data-cycle-link="{$plan.link}"{/if}>{if $plan.cta_label|default:''}{$plan.cta_label}{else}{lang key='website/products/category-configure'}{/if}</a>
                     {else}<button class="btn btn-soft btn-sm" type="button" disabled>{lang key='website/products/out-of-stock'}</button>{/if}
-                    {if $plan_compare || $plan.chips}<button class="btn btn-soft btn-sm billing-compare collapsed" type="button" data-wui-toggle data-wui-target="#planRow{$plan.id}" aria-expanded="false" aria-label="{lang key='website/products/category-show-details'}"><i class="bi bi-chevron-down"></i></button>{/if}
+                    {if $plan_compare || $plan.chips}<button class="btn btn-soft btn-sm billing-compare collapsed" type="button" data-wui-toggle data-wui-target="#planRow{$uid|default:''}{$plan.id}" aria-expanded="false" aria-label="{lang key='website/products/category-show-details'}"><i class="bi bi-chevron-down"></i></button>{/if}
                 </div>
             </div>
             {hook name='ui:client.plan_card.footer'}
             {if $plan_compare || $plan.chips}
-            <div class="wui-collapse" id="planRow{$plan.id}">
+            <div class="wui-collapse" id="planRow{$uid|default:''}{$plan.id}">
                 <div class="wui-collapse-inner">
                     <div class="plan-row-details">
                         {if $plan.chips}

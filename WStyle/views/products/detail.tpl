@@ -48,6 +48,24 @@
 
                     {hook name='ui:client.product_detail.gallery.after'}
 
+                    {if $feature_blocks}
+                    <div class="row g-3 mb-4" data-role="feature-blocks">
+                        {foreach $feature_blocks as $fb}
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body d-flex align-items-start gap-3">
+                                    <span class="icon-disc flex-shrink-0"><i class="{$fb.icon}" aria-hidden="true"></i></span>
+                                    <div>
+                                        <h2 class="h6 mb-1">{$fb.title}</h2>
+                                        {if $fb.description}<p class="fs-7 text-body-secondary mb-0">{$fb.description}</p>{/if}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {/foreach}
+                    </div>
+                    {/if}
+
                     <ul class="nav nav-pills gap-1 mb-3" role="tablist">
                         <li class="nav-item" role="presentation"><button class="nav-link active" id="sw-description-tab" data-bs-toggle="tab" data-bs-target="#sw-description" type="button" role="tab" aria-controls="sw-description" aria-selected="true"><i class="bi bi-info-circle me-1"></i>{lang key='website/products/detail-tab-description'}</button></li>
                         {if $included}<li class="nav-item" role="presentation"><button class="nav-link" id="sw-features-tab" data-bs-toggle="tab" data-bs-target="#sw-features" type="button" role="tab" aria-controls="sw-features" aria-selected="false"><i class="bi bi-list-check me-1"></i>{lang key='website/products/detail-tab-included'}</button></li>{/if}

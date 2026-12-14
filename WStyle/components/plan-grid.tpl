@@ -16,8 +16,8 @@
                     <div><span class="price-now num-tabular" data-role="price-now">{$plan.price_now|default:''}</span><span class="fs-7 text-body-secondary{if $plan.is_period|default:false} d-none{/if}" data-role="price-suffix">{lang key='website/products/category-per-month'}</span><span class="badge bg-secondary-subtle text-secondary-emphasis ms-1{if !($plan.is_onetime|default:false)} d-none{/if}" data-role="price-onetime"><i class="bi bi-tag me-1"></i>{lang key='date/cycles/onetime'}</span></div>
                     {assign var=plan_terms value=0}{assign var=plan_term value=''}{foreach $billing_cycles as $c}{if isset($plan.prices[$c.key])}{assign var=plan_terms value=$plan_terms+1}{assign var=plan_term value=$c.key}{/if}{/foreach}
                     {if $plan_terms > 1 || ($plan_terms == 1 && ($plan_term != 'monthly' || $plan.is_period|default:false))}
-                    <button class="btn btn-link btn-sm p-0 mt-1 fs-8 fw-semibold text-decoration-none billing-compare collapsed" type="button" data-wui-toggle data-wui-target="#planBilling{$plan.id}" aria-expanded="false">{lang key='website/products/category-compare-billing'}<i class="bi bi-chevron-down ms-1"></i></button>
-                    <div class="wui-collapse" id="planBilling{$plan.id}">
+                    <button class="btn btn-link btn-sm p-0 mt-1 fs-8 fw-semibold text-decoration-none billing-compare collapsed" type="button" data-wui-toggle data-wui-target="#planBilling{$uid|default:''}{$plan.id}" aria-expanded="false">{lang key='website/products/category-compare-billing'}<i class="bi bi-chevron-down ms-1"></i></button>
+                    <div class="wui-collapse" id="planBilling{$uid|default:''}{$plan.id}">
                         <div class="wui-collapse-inner">
                             <div class="table-responsive mt-2">
                                 <table class="table table-sm align-middle plan-billing-table fs-8 mb-0">
